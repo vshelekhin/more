@@ -23,7 +23,7 @@ for(const evt of ['wheel','touchstart','pointerdown','keydown']){
  window.addEventListener(evt,()=>{interrupted=true},{once:true,passive:true});
 }
 function alignAnchor(){
- if(!interrupted&&initialAnchor===location.hash&&['#packages','#cart'].includes(initialAnchor)){
+ if(!interrupted&&initialAnchor===location.hash&&['#packages','#cart','#other-courses'].includes(initialAnchor)){
   q(initialAnchor).scrollIntoView({behavior:'instant',block:'start'});
  }
 }

@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/pt400cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bootstrap.min.css">
 <link rel="stylesheet" href="course.css">
-<link rel="stylesheet" href="tariffs.css">
+<link rel="stylesheet" href="tariffs.css?v=collages1">
 <link rel="stylesheet" href="demo.css">
-<script src="tariffs.js" defer></script>
-<script src="page.js" defer></script>
+<script src="tariffs.js?v=collages1" defer></script>
+<script src="page.js?v=collages1" defer></script>
 </head><body class="webp"><main>
 <a class="jump-to-order mobile-order" href="#packages"><span class="jump-start">Выбрать тариф</span><span class="jump-sum">К заказу · <span class="mini-total">4 990 ₽</span></span></a>
 <button id="veil" aria-label="Закрыть меню" hidden></button>
@@ -1204,7 +1204,7 @@
  <p class="overview">На всех тарифах — 19 уроков, 10 пейзажей и&nbsp;1&nbsp;самостоятельная работа.<br>Доступ к курсу бессрочный. Записи марафона и бонусы включены.</p>
 </header>
 <section class="plans" aria-label="Тарифы курса Хочу на море"></section>
-<section class="addons" aria-labelledby="addons-title">
+<section id="other-courses" class="addons" aria-labelledby="addons-title">
  <div class="addon-header">
   <div>
    <h2 class="extra-title" id="addons-title">Добавьте другие курсы Натальи</h2>
@@ -1220,6 +1220,7 @@
  <button type="button" id="pay">Перейти к оплате <svg width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h20M14 3l8 8-8 8"/></svg></button>
 </section>
 </div>
+<dialog id="course-info" aria-labelledby="detail-title" aria-describedby="detail-copy"><button id="detail-close" type="button" aria-label="Закрыть">×</button><div class="detail-body"><img id="detail-picture" alt=""><div class="info-text"><h3 id="detail-title"></h3><div id="detail-data"></div><p id="detail-copy"></p><h4>Что вы напишете</h4><div id="detail-works"></div><p class="det-terms">Тариф «Рисую сам» · Без проверки работ</p><button id="detail-select" type="button"></button></div></div></dialog>
 <dialog id="result"><h3 class="basket-title">Предпросмотр заказа</h3><div id="order-detail"></div><p id="preview"></p><p class="summary-note">Это демонстрация. Заказ не создаётся, деньги не списываются.</p><button type="button" id="return">Вернуться к выбору</button></dialog>
 </section>
 <section class="expert2 pb-5 pt-5" id="expert2">
