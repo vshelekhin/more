@@ -168,16 +168,32 @@ mask-composite:intersect}
 #packages #detail-works{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:17px;line-height:1.24;counter-reset:work}
 #packages #detail-works>div{display:flex;align-items:baseline;gap:8px}
 #packages #detail-works>div:before{content:counter(work,decimal-leading-zero);counter-increment:work;flex-shrink:0;font:700 14px/1.2 PT,sans-serif;color:#14879e}
+#packages #detail-extras{font-size:17px;line-height:1.26}
+#packages #detail-extras:empty{display:none}
+#packages #course-info #detail-extras h4{margin:15px 0 4px;color:#0b6274;font-size:18px}
+#packages #detail-extras ul{list-style:disc;padding:0 0 0 19px}
+#packages #detail-extras li{margin:4px 0 0;font:inherit}
+#packages #detail-extras li:before{content:none}
+#packages #detail-extras li::marker{color:#14879e}
+#packages .detail-subjects{padding:10px 0 4px 9px}
+@media(min-width:701px){
+ #packages #detail-picture{max-width:max(280px,50dvh);margin:auto}
+ #packages #course-info #detail-main{font-size:18px;text-wrap:pretty}
+ #packages #course-info .detail-body{clear:both}
+ #packages #course-info #detail-close{position:sticky;z-index:3;float:right;margin:10px 10px -46px 0}
+}
 #packages #course-info p.det-terms{font-size:16px;margin:20px 0 11px;padding-top:14px;border-top:1px solid #c9dedf;color:#49626b}
 #packages #course-info #detail-select{width:100%;height:50px;font-size:19px;margin:0}
 @media(max-width:890px){
  #packages #course-info .detail-body{grid-template-columns:42% 1fr;gap:12px;padding:30px 22px 16px 9px}
  #packages #course-info #detail-title{font-size:25px}
- #packages #course-info #detail-copy,#packages #detail-data,#packages #detail-works{font-size:16px}
+ #packages #course-info #detail-copy,#packages #detail-data,#packages #detail-works,#packages #detail-extras{font-size:16px}
 }
 @media(max-width:700px){
  #packages #course-info .detail-body{grid-template-columns:1fr;gap:4px;padding:18px}
- #packages #course-info .info-text{display:contents}
+ #packages #course-info .info-text,#packages #course-info .detail-gallery{display:contents}
+ #packages #course-info #detail-copy{grid-row:5}
+ #packages .detail-subjects{grid-row:6;padding:0}
  #packages #course-info #detail-title{grid-row:1;margin:7px 23px 4px 0}
  #packages #course-info #detail-data{grid-row:2}
  #packages #detail-picture{grid-row:3;max-width:300px;justify-self:center}
@@ -210,8 +226,13 @@ mask-composite:intersect}
 #packages .course .open-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center;background:white}
 #packages .course .caption{padding:9px 13px 13px;flex:1;display:flex;flex-direction:column}
 #packages .course .caption strong{font:700 18px/1.15 PT,Arial,sans-serif;font-size:clamp(16px,8.47cqi,20px);letter-spacing:-.24px;text-wrap:balance}
-#packages .course .caption small{font-size:16px;margin:6px 0 9px;color:#097086;font-weight:700;line-height:1.2}
+#packages .course .caption small{font-size:17px;margin:6px 0 9px;color:#097086;font-weight:700;line-height:1.2}
 #packages .caption .intro{font-size:17px;line-height:1.24;color:#385463;flex:1;margin:0 0 6px;text-wrap:pretty}
+#packages .course .contents{grid-column:1/-1;color:#385463;border-top:1px solid #d5e5e8;padding:9px 0 2px;margin-top:6px;font-size:clamp(14px,6.8cqi,16px);line-height:1.32}
+#packages .contents>div{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+#packages .contents>div+div{margin-top:2px}
+#packages .contents b{font-weight:700;color:#163f50;white-space:nowrap}
+#packages .course .subjects{min-height:calc(3.96em + 16px);text-wrap:pretty}
 #packages .course .more-info,#packages .course .change,#packages .course .included,#packages #course-info #detail-select{
  display:flex;align-items:center;justify-content:center;gap:6px;color:#05677e;
  border-radius:9px;min-height:44px;width:100%;font-size:17px;line-height:1.1;font-weight:700;padding:5px 4px;transition:background .12s}
@@ -282,8 +303,9 @@ mask-composite:intersect}
  #packages .course .open-art{grid-column:1;grid-row:2/5;padding:0;max-width:195px;justify-self:center}
  #packages .course .caption .intro{font-size:16px;align-self:start;margin:0}
  #packages .course .more-info,#packages .course .change,#packages .course .included{padding:6px 2px;margin:0;gap:4px;font-size:16px}
- #packages .course .more-info{grid-row:5;grid-column:1;border:1px solid #accdd4}
- #packages .course .change,#packages .course .included{grid-row:5;grid-column:2}
+ #packages .course .contents{grid-row:5;margin:1px 0 0;padding:7px 0 1px;font-size:15px;min-height:0}
+ #packages .course .more-info{grid-row:6;grid-column:1;border:1px solid #accdd4}
+ #packages .course .change,#packages .course .included{grid-row:6;grid-column:2}
  #packages .course .more-info svg{width:16px}
  #packages #course-info #detail-stage{grid-row:1;margin:3px 26px 0 0;font-size:13px}
  #packages #course-info #detail-title{grid-row:2;margin:3px 17px 4px 0}
