@@ -2,11 +2,6 @@ html{scroll-behavior:auto;scroll-padding-top:0}
 .legal-demo a{display:inline-block;text-decoration:underline;color:white;padding:6px}
 .button,.button:hover,.btn-gutov{color:#594708}
 #packages .sub{text-wrap:balance}
-#packages .course-grid[data-size="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-#packages .course-grid[data-size="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px}
-#packages .course-grid[data-size="1"]{grid-template-columns:1fr;max-width:386px}
-@media(max-width:900px){#packages .course-grid[data-size="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){#packages .course-grid[data-size]{grid-template-columns:1fr}}
 body{font-family:PT,Arial,sans-serif}
 main>section[id]{scroll-margin-top:74px}
 main{overflow:clip}
