@@ -45,25 +45,52 @@ const tick='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="
 const icon=add=>'<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+(add?'M2 9h14M9 2v14':'M3 3l12 12M3 15L15 3')+'"/></svg>'
 $('.plans').innerHTML=plans.map(([title,price,old,desc])=>'<button type="button" class="plan"><span class="planname">'+title+'<span class="radio">'+tick+'</span></span><span class="cost"><b>'+currency(price)+'</b><s>'+currency(old)+'</s></span><span class="explain">'+desc+'</span></button>').join('')
 
-// The first course always uses the selected plan. Only available further courses can be toggled.
+// Demo ownership is passed explicitly. No GetCourse access or customer lookup.
 const first=program[0]
-const owned=new Set((new URLSearchParams(location.search).get('owned')||'').split(','))
-const extras=program.slice(1).filter(c=>!owned.has(c.id))
-const returning=extras.length!==program.length-1
-const extra=2000, regularExtra=7990
+const owned=new Set((new URLSearchParams(location.search).get('owned')??document.body.dataset.demoOwned??'').split(','))
+// Only courses in this order count towards the price ladder. Never count previous purchases.
+const visible=program.filter(c=>!owned.has(c.id))
+const firstOwned=owned.has(first.id)
+const extras=visible.filter(c=>c!==first)
+const returning=visible.length!==program.length
+
+function priceAt(index){
+ if(firstOwned){
+  if(index===0)return 5990
+  if(index===1)return 1000
+ }
+ return 2000
+}
+
+// Set retains the order of selection. Rebuilding the lines closes any gap after a removal.
+function orderLines(selection){
+ const [name,price]=plans[active]
+ const lines=firstOwned?[]:[['«Хочу на море» · '+name,price]]
+ const courses=firstOwned?Array.from(selection):extras.filter(c=>selection.has(c))
+ courses.forEach((c,i)=>lines.push(['«'+c.title+'»',priceAt(i)]))
+ return lines
+}
+const sumLines=lines=>lines.reduce((sum,line)=>sum+line[1],0)
+
+function actionText(c){
+ if(chosen.has(c))return icon(false)+'Убрать из заказа'
+ const cost=currency(priceAt(chosen.size))
+ if(!firstOwned)return icon(true)+'Добавить за '+cost
+ return chosen.size===0?'Выбрать за '+cost:'Добавить · +'+cost
+}
+
 const chosen=new Set()
 let active=0, current=null
 const stage=c=>c.step?c.step+'-я ступень':'Спецкурс'
 const arrow='<svg aria-hidden="true" width="19" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h15m-6-6 6 6-6 6"/></svg>'
 const star='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C11 9 9 11 0 12c9 1 11 3 12 12 1-9 3-11 12-12C15 11 13 9 12 0Z"/></svg>'
-const actionText=c=>chosen.has(c)?icon(false)+'Убрать из заказа':icon(true)+'Добавить за '+currency(extra)
 function cardMarkup(course){
  const title=course.title
  const fixed=course===first
  const available=extras.includes(course)
  const special=!course.step
  const action=available?'<button class="change" type="button" aria-controls="cart"></button>':
-  '<div class="included">'+tick+(fixed?'Уже в заказе':'Уже куплен')+'</div>'
+  '<div class="included">'+tick+'Уже в заказе</div>'
  return '<article class="course'+(fixed?' start-course':'')+(special?' special':'')+(available?' optional':'')+'" data-course="'+course.id+'">'+
   '<div class="step-label">'+(special?star:'')+stage(course)+'</div>'+
   '<button class="open-art" type="button" aria-label="Смотреть работы и программу курса «'+title+'»" aria-haspopup="dialog"><img src="'+course.image+'" width="800" height="800" alt="Коллаж работ курса «'+title+'»"></button>'+
@@ -71,7 +98,18 @@ function cardMarkup(course){
   '<button type="button" class="more-info" aria-haspopup="dialog" aria-label="Подробнее о курсе «'+title+'»">Подробнее '+arrow+'</button>'+
   action+'</div></article>'
 }
-$('.course-grid').innerHTML=program.map(cardMarkup).join('')
+const grid=$('.course-grid')
+grid.dataset.size=String(visible.length)
+grid.hidden=!visible.length
+grid.innerHTML=visible.map(cardMarkup).join('')
+if(firstOwned){
+ $('.plans').setAttribute('aria-disabled','true')
+ $('.pick-title').textContent='«Хочу на море» уже у вас'
+ $('.overview').textContent='Вы уже купили первую ступень. Её стоимость не входит в новый заказ.'
+}
+if(returning){
+ $('.addons .sub').textContent=!visible.length?'У вас уже есть вся программа.':visible.length===1&&visible[0]===first?'Остальные ступени и спецкурс у вас уже есть.':visible.length===1?'Остался один курс до полной программы.':firstOwned?'«Хочу на море» у вас уже есть. Остальные курсы можно выбирать в любом порядке.':'Здесь только те курсы, которых у вас ещё нет.'
+}
 const planBtns=[...widget.querySelectorAll('.plan')]
 const cards=[...widget.querySelectorAll('.course')]
 const dialog=$('#course-info')
@@ -99,7 +137,7 @@ function showCourse(c){
  dialog.scrollTop=0
 }
 cards.forEach((card,i)=>{
- const course=program[i]
+ const course=visible[i]
  card.querySelector('.open-art').onclick=card.querySelector('.more-info').onclick=()=>showCourse(course)
  const action=card.querySelector('.change')
  if(action)action.onclick=()=>toggle(course)
@@ -116,33 +154,44 @@ for(const popup of [dialog,$('#result')]){
  })
 }
 function draw(){
- const [name,price,regular]=plans[active]
- const total=price+extra*chosen.size
+ const items=orderLines(chosen)
+ const total=sumLines(items)
  const complete=extras.length===chosen.size
- const bundle=price+extras.length*extra
- const previous=regular+extras.length*regularExtra
- planBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+ planBtns.forEach((b,i)=>{b.disabled=firstOwned;b.setAttribute('aria-pressed',String(!firstOwned&&i===active))})
  cards.forEach((card,i)=>{
   const change=card.querySelector('.change')
   if(!change)return
-  const course=program[i], selected=chosen.has(course)
+  const course=visible[i], selected=chosen.has(course)
   card.classList.toggle('picked',selected)
   change.setAttribute('aria-pressed',String(selected))
   change.innerHTML=actionText(course)
-  change.setAttribute('aria-label',(selected?'Убрать из заказа «':'Добавить в заказ «')+course.title+'»'+(selected?'':' за '+currency(extra)))
+  change.setAttribute('aria-label',(selected?'Убрать из заказа «':'Добавить в заказ «')+course.title+'»'+(selected?'':' за '+currency(priceAt(chosen.size))))
  })
+ // The offer is the price of all visible courses. Selecting individual courses only changes the cart.
+ const action=$('#all')
+ const hint=$('#offer-terms')
+ const priceLabel=$('#program-price')
+ const bundle=sumLines(orderLines(new Set(extras)))
+ const count=visible.length
+ const label=!returning?'Выбрать всю программу':
+  count===1?'Выбрать курс':count===2?'Выбрать оба курса':'Выбрать все '+count+' курса'
+ const reset=firstOwned?'Снять выбор':'Оставить только первую ступень'
  $('.offer').hidden=!extras.length
  $('.offer').classList.toggle('complete',complete)
- $('#offer-title').textContent=complete?'Вся программа выбрана':returning?'Дополните программу':'4 ступени + спецкурс'
- $('#offer-terms').textContent=returning?'Цена с учётом первой ступени. Уже купленные курсы не оплачиваются повторно.':'Ступени 2–4 и спецкурс — на тарифе «Рисую сам».'
- $('#full-old').textContent=currency(previous)
- $('#full-price').textContent=currency(bundle)
- $('#full-saving').textContent=(returning?'Экономия ':'Максимальная скидка ')+currency(previous-bundle)
- $('#all').textContent=complete?'Оставить первую ступень':returning?'Добавить всё, чего не хватает':'Выбрать всю программу'
- $('#all').setAttribute('aria-pressed',String(complete))
- const n=1+chosen.size
- $('#count').textContent='Ваш заказ · '+(complete&&!returning?'вся программа':n+(n===1?' курс':n===5?' курсов':' курса'))
- const items=[['«Хочу на море» · '+name,price],...extras.filter(c=>chosen.has(c)).map(c=>['«'+c.title+'»',extra])]
+ $('#all-label').textContent=complete?reset:label
+ priceLabel.hidden=complete
+ priceLabel.textContent=complete?'':'за\u00a0'+currency(bundle)
+ action.setAttribute('aria-label',complete?reset:label+' за '+currency(bundle))
+ if(complete) {
+  hint.innerHTML=tick+(returning?(count===1?'Курс в заказе':'Все доступные курсы в заказе'):'Вся программа выбрана')
+ } else {
+  hint.textContent=returning?'Уже купленные курсы в сумму не входят.':'4 ступени и спецкурс с максимальной скидкой'
+ }
+ $('#other-terms').hidden=firstOwned||active===0||!extras.length
+ const n=items.length
+ $('.basket').hidden=!visible.length
+ $('#pay').disabled=!n
+ $('#count').textContent=n?'Ваш заказ · '+n+(n===1?' курс':n===5?' курсов':' курса'):'Выберите курсы'
  $('#rows').innerHTML=items.map(([t,v])=>'<div class="bill-line"><span>'+t+'</span><span class="dots"></span><span class="money">'+currency(v)+'</span></div>').join('')
  $('#amount').textContent=currency(total)
  $('#order-detail').innerHTML=items.map(([t,v])=>'<div class="preview-line"><span>'+t+'</span><b>'+currency(v)+'</b></div>').join('')

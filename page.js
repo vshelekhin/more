@@ -16,6 +16,35 @@ q('#veil').onclick=()=>setMenu(false);
 all('nav a,.mobile-order').forEach(el=>el.addEventListener('click',()=>setMenu(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const tariff=q('#packages'),cart=q('#cart'),jumps=all('.jump-to-order');
+const params=new URLSearchParams(location.search);
+const ownsFirst=q('.plans').getAttribute('aria-disabled')==='true';
+const startTarget=ownsFirst?'#other-courses':'#packages';
+if(ownsFirst)jumps.forEach(el=>q('.jump-start',el).textContent=cart.hidden?'Программа':'Выбрать курсы');
+// The optional preview controls use sample purchases only.
+const showExamples=params.get('demo')==='1';
+if(showExamples){
+ const samples=ownsFirst?
+  {4:'more',3:'more,summersea',2:'more,bigmore,winter-sea',1:'more,bigmore,summersea,winter-sea'}:
+  {5:'',4:'summersea',3:'bigmore,winter-sea',2:'bigmore,summersea,winter-sea',1:'bigmore,summersea,winter-sea,sea-monochrome'};
+ const examples=document.createElement('nav');
+ examples.id='demo-count';
+ examples.setAttribute('aria-label','Проверка макета с разными покупками');
+ examples.innerHTML='<strong>Пример</strong><label><input id="demo-owner" type="checkbox" autocomplete="off">«Хочу на море» уже куплено</label><span>Доступно курсов</span><div></div>';
+ const previewUrl=value=>'./?demo=1'+(value?'&owned='+value:'')+'#other-courses';
+ const check=q('input',examples);
+ check.checked=ownsFirst;
+ check.onchange=()=>location.assign(previewUrl(check.checked?'more':''));
+ const count=all('.course',tariff).length;
+ for(const [num,ids] of Object.entries(samples).reverse()){
+  const link=document.createElement('a');
+  link.href=previewUrl(ids);
+  link.textContent=num;
+  link.setAttribute('aria-label','Показать '+num+(num==='1'?' карточку':num==='5'?' карточек':' карточки'));
+  if(Number(num)===count)link.setAttribute('aria-current','page');
+  q('div',examples).append(link);
+ }
+ q('#other-courses').prepend(examples);
+}
 // Keep a direct link to the tariffs stable while the original long page loads.
 const initialAnchor=location.hash;
 let interrupted=false;
@@ -32,23 +61,23 @@ document.fonts.ready.then(()=>requestAnimationFrame(alignAnchor));
 window.addEventListener('load',()=>requestAnimationFrame(alignAnchor),{once:true});
 let mode;
 function updateBar(){
- const inView=tariff.getBoundingClientRect().top<innerHeight*0.52 && cart.getBoundingClientRect().top>innerHeight-115;
+ const inView=!cart.hidden&&!q('#pay').disabled&&tariff.getBoundingClientRect().top<innerHeight*0.52 && cart.getBoundingClientRect().top>innerHeight-115;
  if(inView===mode)return;
  mode=inView;
- jumps.forEach(el=>{el.href=inView?'#cart':'#packages';el.classList.toggle('show-total',inView)});
+ jumps.forEach(el=>{el.href=inView?'#cart':startTarget;el.classList.toggle('show-total',inView)});
 }
 window.addEventListener('scroll',updateBar,{passive:true});
 window.addEventListener('resize',updateBar);
 window.addEventListener('load',updateBar);
 new ResizeObserver(updateBar).observe(document.querySelector('main'));
+new MutationObserver(updateBar).observe(q('#pay'),{attributes:true,attributeFilter:['disabled']});
 updateBar();
 const legal=document.createElement('div');
 legal.className='legal-demo';
 legal.textContent='Демонстрационная страница. Заказы и оплата отключены.';
 const switchView=document.createElement('a');
-const demoOwned=new URLSearchParams(location.search).has('owned');
-switchView.href=demoOwned?'./#packages':'./?owned=bigmore#packages';
-switchView.textContent=demoOwned?'Пример для нового ученика':'Пример для владельца курса «Море в акварели»';
+switchView.href=showExamples?'./#packages':'./?demo=1&owned=more#other-courses';
+switchView.textContent=showExamples?'Вернуться к странице для нового ученика':'Проверить пример с уже купленными курсами';
 legal.append(document.createElement('br'),switchView);
 q('footer').append(legal);
 function action(el,fn){

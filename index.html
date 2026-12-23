@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/pt400cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bootstrap.min.css">
 <link rel="stylesheet" href="course.css">
-<link rel="stylesheet" href="tariffs.css?v=stages1">
-<link rel="stylesheet" href="demo.css?v=stages1">
-<script src="tariffs.js?v=stages1" defer></script>
-<script src="page.js?v=stages1" defer></script>
+<link rel="stylesheet" href="tariffs.css?v=single2">
+<link rel="stylesheet" href="demo.css?v=single2">
+<script src="tariffs.js?v=single2" defer></script>
+<script src="page.js?v=single2" defer></script>
 </head><body class="webp"><main>
 <a class="jump-to-order mobile-order" href="#packages"><span class="jump-start">Выбрать тариф</span><span class="jump-sum">К заказу · <span class="mini-total">4 990 ₽</span></span></a>
 <button id="veil" aria-label="Закрыть меню" hidden></button>
@@ -1210,18 +1210,12 @@
   <h2 class="extra-title" id="addons-title">Большая программа Натальи Нестеровой</h2>
   <p class="sub">4 ступени от первых волн до собственного пейзажа. Спецкурс можно пройти после любой из&nbsp;них.</p>
  </div>
+ <p id="other-terms" hidden>Ступени 2–4 и спецкурс проходят на тарифе «Рисую сам».</p>
  <div class="course-grid"></div>
- <section class="offer" aria-labelledby="offer-title">
-  <div class="offer-description">
-   <h3 id="offer-title">4 ступени + спецкурс</h3>
-   <p id="offer-terms">Ступени 2–4 и спецкурс — на тарифе «Рисую сам».</p>
-  </div>
-  <div class="offer-price">
-   <div><s id="full-old"></s><b id="full-price"></b></div>
-   <span id="full-saving"></span>
-  </div>
-  <button type="button" id="all" aria-controls="cart"></button>
- </section>
+ <div class="offer">
+  <button type="button" id="all" aria-controls="cart" aria-describedby="offer-terms"><span id="all-label">Выбрать всю программу</span> <span id="program-price"></span></button>
+  <p id="offer-terms"></p>
+ </div>
 </section>
 <section class="basket" id="cart" aria-label="Ваш заказ" aria-live="polite">
  <div class="list"><h3 class="basket-title" id="count"></h3><div id="rows"></div></div>

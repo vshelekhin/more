@@ -229,20 +229,6 @@ mask-composite:intersect}
 #packages .course.picked .change:hover{background:#04697d}
 #packages .course.picked .open-art:after{position:absolute;content:"";top:10px;right:10px;width:29px;height:29px;border:2px solid white;border-radius:50%;background:#087d93}
 #packages .course.picked .open-art:before{content:"";position:absolute;z-index:1;top:17px;right:20px;width:8px;height:13px;border:solid white;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-#packages .offer{display:flex;align-items:center;gap:30px;background:#e0f1f1;padding:20px 24px;margin-top:20px;border-radius:15px}
-#packages .offer[hidden]{display:none}
-#packages .offer-description{flex:1}
-#packages #offer-title{color:#0b5a6c;font:400 27px/1.22 Otrada,Georgia,serif;margin:0 0 4px}
-#packages #offer-terms{font-size:17px;line-height:1.3;color:#315360;text-wrap:pretty}
-#packages .offer-price{display:flex;flex-direction:column;align-items:flex-end;gap:4px;line-height:1.13}
-#packages .offer-price div{display:flex;align-items:baseline;gap:14px}
-#packages #full-old{font:400 19px/1 PT,sans-serif;color:#496675;text-decoration-thickness:1.4px}
-#packages #full-price{font:700 34px/1 PT,sans-serif;color:#123e50;letter-spacing:-.3px}
-#packages #full-saving{font-size:17px;color:#006577;font-weight:700}
-#packages #all{border:0;border-radius:32px;min-height:56px;padding:12px 26px;background:#08798e;color:white;font-size:20px;font-weight:700;line-height:1.18}
-#packages #all:hover{background:#07586f}
-#packages .complete #all{border:1.5px solid #70acb5;background:transparent;color:#075e74;font-size:18px}
-#packages .complete #all:hover{background:#fff}
 #packages .basket{margin-top:19px}
 #packages #course-info #detail-select{background:#087d93;color:white;border:1.5px solid #087d93;transition:none}
 #packages #course-info #detail-select:hover{background:#056074}
@@ -262,16 +248,12 @@ mask-composite:intersect}
  #packages .course .caption small,#packages .course .caption .intro{font-size:16px}
  #packages .course .change,#packages .course .included{font-size:16px;gap:4px}
  #packages .course .step-label{font-size:18px}
- #packages .offer{gap:20px}
 }
 @media(max-width:1050px){
  #packages .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #packages .course.special{grid-column:1/-1}
  #packages .course.special .step-label{width:100%}
  #packages .addon-header .sub{font-size:18px}
- #packages .offer{display:grid;grid-template-columns:1fr auto;gap:14px 18px;padding:18px}
- #packages #all{grid-column:1/-1;min-height:49px}
- #packages #offer-title{font-size:24px}
  #packages .course .caption strong{font-size:20px}
 }
 @media(max-width:991.98px){
@@ -303,12 +285,6 @@ mask-composite:intersect}
  #packages .course .more-info{grid-row:5;grid-column:1;border:1px solid #accdd4}
  #packages .course .change,#packages .course .included{grid-row:5;grid-column:2}
  #packages .course .more-info svg{width:16px}
- #packages .offer{grid-template-columns:1fr;padding:18px;gap:13px;margin-top:15px}
- #packages .offer-price{align-items:flex-start}
- #packages #all{padding-inline:12px;width:100%;font-size:19px}
- #packages #full-price{font-size:31px}
- #packages #offer-title{font-size:23px}
- #packages #offer-terms{font-size:16px}
  #packages #course-info #detail-stage{grid-row:1;margin:3px 26px 0 0;font-size:13px}
  #packages #course-info #detail-title{grid-row:2;margin:3px 17px 4px 0}
  #packages #course-info #detail-data{grid-row:3}
@@ -324,3 +300,65 @@ mask-composite:intersect}
  #packages .course .caption .intro{font-size:15px}
  #packages .addon-header .extra-title{font-size:23px}
 }
+
+/* Single optional action, visually separate from the order summary. */
+#packages .offer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:24px auto 0}
+#packages .offer[hidden]{display:none}
+#packages #all{display:inline-flex;align-items:center;justify-content:center;gap:17px;border-radius:28px;max-width:100%;min-height:50px;padding:12px 25px;background:#08798e;color:#fff;font:700 18px/1.2 PT,Arial,sans-serif}
+#packages #all:hover{background:#055f73}
+#packages #offer-terms{font-size:16px;line-height:1.26;color:#49636d;text-wrap:balance}
+#packages .complete{gap:0;margin-top:16px}
+#packages .complete #all{background:transparent;color:#08677a;border-radius:8px;padding:7px 12px;min-height:42px;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+#packages .complete #all:hover{background:#e8f4f4}
+#packages .complete #offer-terms{order:-1;display:flex;align-items:center;gap:7px;color:#0a6472;font-size:17px;font-weight:700;margin-top:3px}
+#packages .basket{margin-top:24px}
+@media(max-width:540px){
+ #packages .offer{margin-top:19px;gap:7px}
+ #packages #all{gap:12px;min-height:48px;width:100%;max-width:380px;padding:12px 10px;font-size:17px}
+ #packages #offer-terms{font-size:15px}
+ #packages .complete{margin-top:14px;gap:0}
+ #packages .complete #all{min-height:40px;padding:6px}
+ #packages .basket{margin-top:19px}
+}
+@media(max-width:359px){
+ #packages #all{font-size:16px;gap:9px;padding-inline:6px}
+}
+
+#packages #other-terms{margin:-10px 0 20px;font-size:16px;color:#315460;line-height:1.3}
+#packages #all{gap:.25em}
+#packages #program-price{white-space:nowrap;font-size:inherit;font-weight:inherit}
+#packages #program-price[hidden],#packages .basket[hidden],#packages .course-grid[hidden],#packages #other-terms[hidden]{display:none}
+#packages #all-label{white-space:nowrap}
+#packages .course-grid{margin-inline:auto}
+#packages .course-grid[data-size="4"]{max-width:1070px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#packages .course-grid[data-size="3"]{max-width:815px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#packages .course-grid[data-size="2"]{max-width:552px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#packages .course-grid .course:last-child .step-label:after,#packages .course-grid .course:has(+.special) .step-label:after,#packages .course-grid .course.special .step-label:after{display:none}
+#packages .plans[aria-disabled=true] .plan{cursor:default}
+#packages .plans[aria-disabled=true] .radio{display:none}
+#packages #pay:disabled{opacity:.55;cursor:default}
+@media(min-width:701px){
+ #packages .course-grid[data-size="1"]{max-width:680px;grid-template-columns:minmax(0,1fr)}
+ #packages .course-grid[data-size="1"] .course{display:grid;grid-template-columns:min(38%,230px) minmax(0,1fr)}
+ #packages .course-grid[data-size="1"] .step-label{grid-column:1/-1}
+ #packages .course-grid[data-size="1"] .open-art{padding:7px}
+ #packages .course-grid[data-size="1"] .caption{padding:16px 21px 16px 10px;display:grid;grid-template-columns:1fr 1.4fr;align-content:center;gap:6px 12px}
+ #packages .course-grid[data-size="1"] .caption strong,#packages .course-grid[data-size="1"] .caption small,#packages .course-grid[data-size="1"] .intro{grid-column:1/-1;margin:0 0 5px}
+ #packages .course-grid[data-size="1"] .caption strong{font-size:21px}
+}
+@media(min-width:701px) and (max-width:1050px){
+ #packages .course-grid[data-size="4"]{max-width:640px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #packages .course-grid:is([data-size="2"],[data-size="3"],[data-size="4"]) .special{display:flex;grid-column:auto}
+ #packages .course-grid:is([data-size="2"],[data-size="3"],[data-size="4"]) .special .caption{display:flex;gap:0;padding:9px 13px 13px}
+ #packages .course-grid:not([data-size="5"]) .special .caption small{margin:6px 0 9px}
+ #packages .course-grid:not([data-size="5"]) .special .caption strong{margin:0}
+ #packages .course-grid[data-size="3"] .caption strong{font-size:clamp(16px,8.35cqi,20px)}
+ #packages .course-grid[data-size="3"] .course .change{font-size:16px;gap:4px}
+}
+@media(max-width:700px){
+ #packages .course-grid[data-size]{grid-template-columns:1fr;max-width:none}
+}
+@media(max-width:370px){
+ #packages #all{font-size:16px;padding-inline:5px}
+}
+@media(max-width:340px){#packages #all{font-size:15px}}
