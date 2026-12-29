@@ -672,10 +672,17 @@ function toggle(c){
  if(chosen.has(c))chosen.delete(c);else chosen.add(c);
  draw();
 }
+function syncCloseButton(){
+ const button=q('.close'),inDetails=!!q('#inside .big-detail');
+ button.onclick=inDetails?catalog:()=>modal.close();
+ button.title=inDetails?'К выбору курсов':'Вернуться к тарифам';
+ button.setAttribute('aria-label',inDetails?'К выбору курсов':'Закрыть и вернуться к тарифам');
+}
 function catalog(){
  q('#inside').hidden=true;
  q('.mini-head').hidden=prevPos<144;
  q('#inside').innerHTML='';
+ syncCloseButton();
  q('#catalog').hidden=false;
  q('#review').disabled=false;
  q('#checkout').hidden=false;
@@ -690,6 +697,7 @@ function inside(html){
  q('#inside').innerHTML='<button type="button" class="back-link">'+icon('arrow')+'К выбору курсов</button>'+html;
  q('#inside').hidden=false;
  q('.back-link').onclick=catalog;
+ syncCloseButton();
  panels.scrollTop=0;
 }
 function details(c){
@@ -717,7 +725,6 @@ function openTier(i){
  if(!extra.length)review(true);
 }
 for (const el of qa('[data-plan]'))el.onclick=()=>openTier(Number(el.dataset.plan));
-q('.close').onclick=()=>modal.close();
 modal.addEventListener('close',()=>{
  if(modal.open)return;
  const btn=q('[data-plan="'+plans.indexOf(order.plan)+'"]');
