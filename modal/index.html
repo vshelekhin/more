@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Хочу на море · Выбор ступеней · Демонстрационный макет</title>
+<style>@font-face{font-family:Otrada;src:url('../assets/otrada.otf') format('opentype');font-weight:400}
+@font-face{font-family:PT;src:url('../assets/pt400cyr.woff2') format('woff2');font-weight:400;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:PT;src:url('../assets/pt700cyr.woff2') format('woff2');font-weight:700;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:PT;src:url('../assets/pt400lat.woff2') format('woff2');font-weight:400}
+@font-face{font-family:PT;src:url('../assets/pt700lat.woff2') format('woff2');font-weight:700}
+:root{--ink:#113c4f;--dim:#3f5b69;--teal:#026e80;--rule:#d3e2e4;--sea:#057d8f;--wash:#e6f4f4;--edge:clamp(24px,2.4vw,36px);--font:PT,Arial,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,h4,p{margin:0}
+body{font:18px/1.26 var(--font);color:var(--ink);background:#fff;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+body:has(dialog[open]){overflow:hidden}
+button{color:inherit;font:inherit;background:transparent;padding:0;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d88a1b;outline-offset:3px}
+svg{display:block;width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+img{display:block;max-width:100%}
+.sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+.topnav{display:flex;align-items:center;justify-content:space-evenly;position:sticky;z-index:1;top:0;background:#fff;box-shadow:0 6px 12px #2030401c;color:#22313a;padding:12px 4vw;font-size:19px}
+.topnav strong,.tier button{background:#ffdf71;border-radius:33px;padding:10px 24px;color:var(--ink)}
+.demo{text-align:center;font-size:15px;color:#52717c;padding:22px 10px 8px}
+h1{text-align:center;font:54px/1.2 Otrada,serif;color:#0793ad;margin:14px auto 28px}
+#tariffs{width:min(1140px,93%);margin:0 auto 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tier{padding:0 0 32px;border:1px solid #b1ced1;box-shadow:0 5px 25px #0e344320;border-radius:20px;overflow:hidden;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.tier h2{color:#fff;font-size:28px;background:#0d8da8;padding-block:20px}
+.tier ul{list-style:none;padding-inline:42px 18px;font-size:17px;text-align:left;color:#1a303c;margin:23px 0}
+.tier li{margin:13px 0;line-height:1.24;position:relative}
+.tier li:before{content:'✓';position:absolute;left:-24px;top:-2px;color:#0b8b91}
+.tier li.off{color:#9ba6ab;text-decoration:line-through}
+.tier li.off:before{content:'×';color:#a6aeb2}
+.tier b,.tier s{display:block}
+.tier b{font-size:38px;margin-block:3px 14px}
+.tier button{font-size:21px;font-weight:bold}
+#modal{padding:0;border:0;border-radius:25px;margin:auto;width:min(1220px,96vw);max-width:100vw;max-height:none;overflow:hidden;color:inherit;background:white;box-shadow:0 28px 75px #02161c40,0 6px 20px #02161c20}
+#modal::backdrop{background:rgb(8 34 44 / 59%);backdrop-filter:blur(4px)}
+.window{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 34px);max-width:100%;isolation:isolate}
+.scroll{overflow-y:auto;overflow-x:hidden;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#97bdc4 transparent;outline:none}
+.close{z-index:2;position:absolute;top:17px;right:17px;display:grid;place-items:center;background:rgba(255,255,255,.94);border-radius:100%;width:38px;height:38px;color:#264859;box-shadow:0 1px 5px #14333f1c;border:1px solid #1f536719}
+.close svg{width:24px;height:24px}
+
+:root{--ink:#103748;--teal:#026c7c;--paper:#fbf9f4;--ocean:url('../assets/program/13.webp');--edge:clamp(20px,2.4vw,36px)}
+.mini-head{display:none}
+.hero{padding:21px var(--edge) 20px;position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-bottom:1px solid #e1e6e3}
+.hero:after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:52%;background:var(--ocean) no-repeat center 53%/cover;mask-image:linear-gradient(90deg,transparent 1%,#0002 12%,#000 55%)}
+.hero h2{color:#103646;font:700 43px/1.05 PT,Arial,sans-serif;letter-spacing:-1.3px}
+.hero h2 em{display:block;color:#076d7e;font:italic 700 38px/1.19 Georgia,"Times New Roman",serif;letter-spacing:-1px;margin-block:0 10px}
+.hero p{font-size:19.5px;line-height:1.24;color:#385866;letter-spacing:-.08px;max-width:min(62%,33em);text-wrap:balance}
+#program-link{display:none;color:var(--teal);font-weight:700;align-items:center;gap:7px;text-decoration:none}
+#program-link span{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#057d8f70}
+#program-link svg{transform:rotate(90deg);height:1.05em;width:1.05em;stroke-width:2.2}
+#program-link:focus-visible,#whole:focus-visible{outline:2px solid #08788b;outline-offset:3px;border-radius:4px}
+#whole:focus-visible{border-radius:26px}
+.expand{padding:17px var(--edge) 15px}
+.lead{text-align:center;margin:0 0 17px}
+.lead h3{font-size:24px;line-height:1.47;letter-spacing:-.3px;max-width:100%;text-wrap:balance}
+.lead h3 span{display:inline;white-space:nowrap}
+.includes{font-weight:700;color:var(--teal);display:inline;text-underline-offset:3px}
+.lead mark{position:relative;isolation:isolate;background:none;color:#153643;white-space:nowrap;margin-inline:3px;padding:3px 8px;text-transform:uppercase;font-size:.88em;letter-spacing:.2px}
+.lead mark:before,.deal:before{content:'';position:absolute;z-index:-1;inset:0 -4px -1px;background:linear-gradient(104deg,#ffe693 0%,#ffdb5a 65%,#ffe898 100%);transform:rotate(-1.6deg);clip-path:polygon(0% 10%,9% 9%,7% 6%,38% 5%,32% 1%,98% 4%,96% 12%,100% 11%,97.5% 32%,99% 35%,97% 54%,99% 57%,97% 75%,98% 84%,91% 87%,100% 91%,73% 93%,55% 99%,11% 96%,3% 100%,4% 91%,0% 95%,2% 74%,.7% 68%,2.2% 42%,.7% 36%,3% 15%)}
+.deal{display:inline-block;position:relative;isolation:isolate;background:none;color:#153643;white-space:nowrap;margin-inline:.12em;padding-inline:.18em;line-height:1.13}
+.deal:before{inset:-.08em -.18em -.07em;transform:rotate(-2.2deg)}
+#all-text .deal{font-size:1.08em}
+#whole{width:100%;margin:16px auto 0}
+#add-all{display:flex;align-items:center;justify-content:center;gap:22px;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:62px;padding:12px 20px;line-height:1.2;color:#006579;background:#fff;border-radius:26px}
+#add-all:before{content:'';position:absolute;inset:0;border:1.5px solid #08788b;border-radius:inherit;pointer-events:none}
+.all-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700}
+.all-action svg{width:23px;height:23px;stroke-width:2.2}
+#add-all[aria-pressed=false] svg{display:none}
+.bundle-info{display:inline-flex;align-items:center;gap:22px;font-size:18px;line-height:1.24;color:#4a6672;text-align:center}
+.bundle-info:before{content:'';width:1px;height:25px;background:#9fc3ca;flex-shrink:0}
+#add-all[aria-pressed=true]{color:var(--dim)}
+#add-all[aria-pressed=true]:before{border-color:#9bb8bf}
+#add-all:active{transform:translateY(1px)}
+#courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.item{--tone:#166388;border-radius:16px;background:white;box-shadow:0 3px 12px #163c4a0d;display:flex;flex-direction:column;overflow:hidden;position:relative;min-width:0;container-type:inline-size}
+.item:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:1px solid #ccdfe1;border-top-color:transparent}
+.item.chosen:after{border:2px solid #00758a}
+.item.fixed{--tone:#007e83}
+.item.fixed:after{border:2.5px solid #00838b}
+.item .included{color:#00696e;background:#def4f0;font-weight:700;user-select:none;cursor:default}
+.included svg{stroke-width:3}
+.composition{font-size:clamp(14px,6.65cqi,15px);line-height:1.14;color:#45616e;margin:0 14px 6px}
+.composition span{white-space:nowrap}
+#courses .included{font-size:clamp(13.5px,6.9cqi,17px);gap:.22em;padding-inline:3px;white-space:normal;line-height:1.12;text-align:center}
+#current-plan{white-space:nowrap}
+
+.item[data-index="2"]{--tone:#007b80}
+.item[data-index="3"]{--tone:#284966}
+.item.special{--tone:#41444e}
+.label{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:31px;font-weight:700;letter-spacing:-.4px;line-height:1.05;position:relative;isolation:isolate;color:#fff;height:64px;background:var(--tone)}
+.label:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ocean) no-repeat center 53%/cover;mix-blend-mode:luminosity;opacity:.29}
+.item[data-index="2"] .label:before{background-position:center 73%}
+.item[data-index="3"] .label:before{background-position:center 40%}
+.label:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#022d4500, #08263634 45%,#10283003)}
+.special .label:before{filter:grayscale(1);opacity:.2}
+.stage{display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:0 1px 5px #0e242849}
+.stage svg{color:#ffdc7f;width:20px;height:20px}
+.after-first{font-size:14.5px;letter-spacing:0;font-weight:400;line-height:1.18}
+@container(max-width:252px){.after-first span{display:none}}
+@container(max-width:202px){
+ #courses .included{font-size:clamp(13px,7cqi,14px);padding-inline:1px;gap:.12em;letter-spacing:-.17px}
+}
+.art{display:block;margin:4px 4px 0;position:relative;cursor:zoom-in}
+.art img{width:100%;aspect-ratio:1;object-fit:cover}
+.ok{background:var(--sea);width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:50%;color:white}
+.ok svg{width:20px;height:20px;stroke-width:3}
+.art .ok{display:none;position:absolute;right:9px;bottom:9px;box-shadow:0 0 0 3px #fff}
+.chosen .art .ok{display:grid}
+.item h4{font-size:clamp(17px,8.35cqi,23px);line-height:1.13;color:#122f40;letter-spacing:-.4px;margin:10px 14px 0}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:1px 14px 4px}
+.works{color:#036c7c;font-size:18px;font-weight:700}
+.details{color:var(--teal);display:flex;align-items:center;gap:3px;justify-content:flex-end;min-height:31px;font-size:16px}
+.details svg{width:15px;height:15px;stroke-width:2}
+.value{font-size:clamp(16px,6.45cqi,17.7px);line-height:1.23;color:var(--dim);padding-inline:14px;flex:1;text-wrap:pretty}
+.choose{min-height:44px;background:#e1f3f4;color:#005e70;font-size:clamp(16px,7cqi,18px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;margin:13px 13px 14px;line-height:1.2;padding:6px 5px;white-space:nowrap}
+.choose svg{width:19px;height:19px;stroke-width:2.2}
+.choose[aria-pressed=true]{background:var(--teal);color:white}
+.price-line{display:flex;justify-content:center;align-items:center;gap:10px;font:700 19px/1.1 var(--font);color:#586c77;margin-top:8px;white-space:nowrap}
+.price-line s{text-decoration:line-through solid #586c77 1.65px}
+.price-line b{display:none;color:var(--teal)}
+.price-line:has(+.choose[aria-pressed=true]) b{display:inline}
+.item .price-line+.choose{margin-top:5px}
+.detail-offer{display:inline-flex;flex-direction:column;max-width:100%}
+.detail-offer #detail-action{margin-top:7px}
+.terms{display:flex;align-items:center;justify-content:center;margin-top:6px;gap:7px;line-height:1.24;font-size:16px;color:#496675}
+.terms strong{color:#335766}
+.terms svg{width:18px;height:18px;stroke-width:1.7}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px var(--edge) 20px;background:#103e50;color:white;flex:none;box-shadow:0 -4px 16px #0b506411;z-index:1}
+#review{display:flex;align-items:center;gap:15px;text-align:left}
+#review .bag{width:32px;height:32px;stroke-width:1.6;color:#b9e8e9}
+#review .tiny{width:17px;height:17px;stroke-width:2.1;color:#c0e0e6}
+#basket-text{font-size:21px;font-weight:700}
+#basket-text small{display:block;font-size:16px;font-weight:400;margin-top:3px;color:#c8e3e7}
+#checkout{display:flex;align-items:center;justify-content:center;gap:9px;font-size:23px;line-height:1.15;font-weight:bold;border-radius:60px;background:linear-gradient(102deg,#ffd968 0%,#ffe793 100%);box-shadow:0 3px 0 #c6a346;color:#123e4d;padding:15px 26px 15px 31px;min-height:57px;white-space:nowrap}
+#checkout svg{width:25px;height:25px;stroke-width:2.1;margin-left:6px}
+#inside{padding:25px var(--edge) 32px;min-height:370px}
+.back-link{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--teal);height:35px;margin-bottom:17px}
+.back-link svg{transform:rotate(180deg)}
+.big-detail{display:grid;grid-template-columns:min(44%,475px) 1fr;gap:34px;align-items:start}
+.big-detail img{width:100%;border-radius:12px}
+.big-detail h3,.invoice h3{font-size:31px;line-height:1.1;margin-bottom:15px}
+.big-detail p,.invoice p{margin-block:12px;line-height:1.4;color:var(--dim)}
+.big-detail .choose{margin:22px 0 0;padding-inline:22px;font-size:19px}
+.invoice{max-width:720px;margin:auto}
+.invoice .line{display:flex;gap:18px;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--rule)}
+.invoice .line b{white-space:nowrap}
+.invoice .line.last{font-size:22px;border:none;font-weight:bold}
+@media(hover:hover){
+ .close:hover{background:#e8f4f6}
+ .details:hover,.includes:hover,.back-link:hover{text-decoration:underline;text-underline-offset:3px}
+ button.choose:hover{background:#d7eeee;color:var(--teal)}
+ #add-all:hover:before{border-color:#006579;border-width:2px}
+ #checkout:hover{background:#ffe897}
+}
+
+@media(min-width:1000px){
+ .size-5 .composition{margin-inline:clamp(8px,4.7cqi,12px)}
+ #courses.size-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1vw,15px)}
+ #courses.size-3+#whole{max-width:925px}
+ #courses.size-2+#whole{max-width:635px}
+ #courses.size-2+#whole #add-all{flex-direction:column;gap:3px}
+ #courses.size-2+#whole .bundle-info:before{display:none}
+ #courses.size-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:925px;margin-inline:auto}
+ #courses.size-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:635px;margin-inline:auto}
+ #courses.size-1{grid-template-columns:1fr;max-width:310px;margin-inline:auto}
+}
+@media(min-width:1000px) and (max-height:929px){
+ #modal{width:min(1170px,96vw)}
+ .window{max-height:calc(100dvh - 26px)}
+ .hero{padding-block:15px}
+ .hero h2{font-size:38px}
+ .hero h2 em{font-size:34px;margin-bottom:6px}
+ .hero p{font-size:18px}
+ .expand{padding-block:14px}
+ .lead{margin-bottom:13px}
+ .lead h3{font-size:23px}
+ #whole{margin-top:13px}
+ #add-all{min-height:54px;padding-block:10px}
+ .all-action{font-size:21px}
+ .bundle-info{font-size:17px}
+ .label{height:56px;font-size:28px}
+ .item h4{margin:7px 12px 0}
+ .meta{margin:1px 12px 3px}
+ .works{font-size:17px}
+ .details{min-height:27px}
+ .value{padding-inline:12px;font-size:16.5px}
+ .item .choose{min-height:40px;margin:10px 11px 11px}
+ .terms{font-size:15px;margin-top:4px}
+ .composition{margin-bottom:4px;font-size:14px}
+ footer{padding-block:14px 16px}
+ #checkout{font-size:21px;min-height:50px;padding-block:12px}
+}
+@media(min-width:1000px) and (max-height:839px){
+ :root{--edge:24px}
+ #modal{width:min(1124px,96vw)}
+ .hero{padding-block:11px}
+ .hero h2{font-size:33px}
+ .hero h2 em{font-size:30px;margin-bottom:4px}
+ .hero p{font-size:16px;line-height:1.16}
+ .window{max-height:calc(100dvh - 20px)}
+ .expand{padding-block:11px}
+ .lead h3{font-size:22px;line-height:1.32}
+ .lead{gap:14px;margin-bottom:10px}
+ #whole{margin-top:10px}
+ #add-all{min-height:48px;padding-block:8px}
+ .all-action{font-size:19px}
+ .bundle-info{font-size:16px}
+ .terms{font-size:14.5px}
+ .art{max-width:calc(100dvh - 579px)}
+ .label{height:50px;font-size:28px}
+ .after-first{font-size:14px}
+ .art{width:min(100% - 8px,calc(100dvh - 568px));min-width:177px;margin-inline:auto}
+ .item h4{font-size:clamp(18px,8.35cqi,20px);margin-top:5px}
+ .value{font-size:16px;line-height:1.19}
+ .meta .details{font-size:15px;min-height:25px}
+ .meta .works{font-size:16px}
+ .meta{margin-bottom:3px}
+ .item .choose{margin:9px 10px 10px;min-height:37px;font-size:16px}
+ .terms{font-size:15px;margin-top:4px}
+ footer{padding-block:11px 13px}
+ #checkout{font-size:20px;min-height:46px;padding-block:10px}
+ #basket-text{font-size:19px}
+}
+@media(min-width:1000px) and (max-width:1139px){
+ .lead h3{font-size:21px}
+ .after-first{font-size:13px}
+ #courses{gap:12px}
+ .meta,.item h4{margin-inline:10px}
+ .value{padding-inline:10px;font-size:16px}
+ .works{font-size:16px}
+ .item h4{font-size:8.25cqi}
+ .item .choose{font-size:16px;margin-inline:10px}
+ .hero:after{width:44%;mask-image:linear-gradient(90deg,transparent 0%,#000 68%)}
+}
+@media(max-width:999px){
+ #program-link{display:inline-flex;font-size:17px;min-height:36px;margin-block:4px -6px}
+ .hero:has(#program-link:not([hidden])){padding-bottom:13px}
+ #tariffs{grid-template-columns:repeat(2,1fr)}
+ .topnav span:nth-child(n+4){display:none}
+ #modal{width:min(94vw,795px);border-radius:20px}
+ .window{max-height:calc(100dvh - 30px)}
+ .hero h2{font-size:34px}
+ .hero h2 em{font-size:28px}
+ .hero p{font-size:16px;max-width:65%}
+ .hero:after{width:45%;mask-image:linear-gradient(90deg,transparent 0%,#000 85%)}
+ .lead h3{font-size:21px;line-height:1.4}
+ .lead h3 span{display:block}
+ #add-all{gap:15px;padding-inline:13px}
+ .all-action{font-size:18px;gap:7px}
+ .bundle-info{gap:15px;font-size:15px}
+ #courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .item h4{font-size:21px}
+ .value{font-size:17px}
+ .art{width:min(100% - 10px,285px);margin-inline:auto}
+ .choose{font-size:18px}
+ #basket-text{font-size:18px}
+ #review{gap:9px}
+ #review .bag{width:25px;height:25px}
+ footer{gap:14px;padding-block:17px}
+ #checkout{font-size:19px;padding:13px 18px;gap:6px;min-height:49px}
+ #checkout svg{margin-left:4px;width:21px;height:21px}
+}
+@media(max-width:735px){
+ :root{--edge:16px}
+ #tariffs{grid-template-columns:1fr;max-width:390px}
+ .topnav{font-size:16px;justify-content:center;gap:1em}
+ .topnav span:not(:first-child){display:none}
+ #modal{width:min(100vw,518px);margin:auto auto 0;border-radius:22px 22px 0 0}
+ .window{height:min(98dvh,1180px);max-height:calc(100dvh - 20px)}
+ .close{top:11px;right:11px;width:33px;height:33px}
+ .close svg{width:22px;height:22px}
+ .mini-head{display:flex;position:absolute;top:0;left:0;right:0;width:100%;height:52px;padding:0 49px 0 var(--edge);align-items:center;gap:8px;z-index:1;background:var(--paper);font-weight:700;font-size:18px;border-bottom:1px solid #dee4e3;text-align:left;box-shadow:0 3px 8px #1837420e}
+ .mini-head .up{transform:rotate(-90deg);color:var(--teal);width:18px;height:18px}
+ .hero{padding:16px var(--edge) 13px}
+ .hero:after{top:0;right:0;width:50%;height:143px;background-position:66% 52%;mask-image:linear-gradient(90deg,transparent 1%,#0001 17%,#000 57%),linear-gradient(black 53%,transparent 89%);mask-composite:intersect}
+ .hero h2{font-size:clamp(25px,6.85vw,33px);letter-spacing:-.7px;line-height:1.05}
+ .hero h2 em{font-size:clamp(19px,5.61vw,28px);letter-spacing:-.5px;line-height:1.11;max-width:62%;margin:2px 0 9px}
+ .hero p{font-size:16px;max-width:100%;text-wrap:pretty;line-height:1.2}
+ #program-link{font-size:clamp(15px,4.15vw,18px);margin-block:2px -6px;min-height:36px}
+ .hero:has(#program-link:not([hidden])){padding-bottom:9px}
+ .expand{padding:14px var(--edge) 13px}
+ .lead{display:block;text-align:center;margin-bottom:13px}
+ .lead h3{font-size:clamp(15.7px,4.80vw,22px);line-height:1.43}
+ .lead h3 span{white-space:normal}
+ .lead mark{padding-inline:6px;margin-inline:2px}
+ .lead h3 span{margin-top:1px}
+ #whole{margin-top:13px}
+ #add-all{flex-direction:column;gap:3px;min-height:66px;padding:11px 6px}
+ .all-action{font-size:clamp(16px,4.6vw,19px);gap:5px}
+ .all-action svg{width:19px;height:19px}
+ .bundle-info{font-size:15px}
+ .bundle-info:before{display:none}
+ #courses{display:flex;flex-direction:column;gap:12px}
+ .item{display:grid;grid-template-columns:min(29%,116px) minmax(0,1fr);grid-template-areas:'label label' 'art name' 'art meta' 'art composition' 'art text' 'more add';grid-template-rows:auto auto auto auto 1fr auto;align-items:center;column-gap:12px;padding:0 12px 11px;border-radius:15px}
+ .composition{grid-area:composition;margin:-2px 0 5px;font-size:clamp(13.5px,3.55vw,15px)}
+ #courses .included{font-size:clamp(14px,4vw,16px)}
+ .label{grid-area:label;margin:0 -12px 10px;height:42px;font-size:26px;line-height:1.05}
+ .special .label{height:56px}
+ .after-first{font-size:14px}
+ .stage svg{width:16px;height:16px}
+ .art{grid-area:art;margin:0;align-self:start;width:100%;justify-self:center}
+ .art img{border-radius:4px}
+ .art .ok{width:20px;height:20px;bottom:6px;right:6px}
+ .art .ok svg{width:14px;height:14px}
+ .item h4{grid-area:name;margin:0;font-size:clamp(17px,4.75vw,21px);line-height:1.12}
+ .meta{display:contents}
+ .works{grid-area:meta;margin:1px 0 4px;font-size:16px}
+ .value{grid-area:text;padding:0;font-size:clamp(15px,3.98vw,17px);line-height:1.18;align-self:start}
+ .details{grid-area:more;align-self:end;justify-self:center;gap:1px;font-size:15px;margin:5px 0 0;min-height:39px}
+ .details svg{width:13px;height:13px}
+ .item .choose{grid-area:add;min-height:39px;margin:6px 0 0;font-size:16px;gap:5px}
+ .choose svg{width:16px;height:16px}
+ .terms{font-size:15px;line-height:1.23;text-wrap:balance;margin-top:7px}
+ .terms svg{display:none}
+ footer{flex-direction:column;gap:8px;padding:10px var(--edge) calc(15px + env(safe-area-inset-bottom))}
+ #checkout{justify-content:center;min-height:50px;width:100%;font-size:clamp(18px,5vw,21px);padding:11px 9px;gap:7px}
+ #checkout svg{margin-left:3px}
+ #review{gap:6px;align-items:center;justify-content:center;text-align:center;min-height:22px}
+ #basket-text{font-size:16px;font-weight:400}
+ #review .bag{width:19px;height:19px}
+ #review .tiny{width:14px;height:14px}
+ #inside{padding:12px var(--edge) 24px}
+ .big-detail{display:flex;flex-direction:column;gap:16px}
+ .big-detail img{max-width:340px;align-self:center}
+ .big-detail h3,.invoice h3{font-size:25px}
+ .big-detail p,.invoice p,.invoice .line{font-size:17px}
+ .big-detail .choose{width:100%;padding:11px 8px}
+ .back-link{margin-bottom:12px}
+}
+@media(min-width:411px) and (max-width:735px) and (min-height:902px){
+ .hero{padding-block:20px 20px}
+ .hero p{font-size:17px}
+ .expand{padding:18px var(--edge) 11px}
+ .lead{margin-bottom:20px}
+ #whole{margin-top:15px}
+ .terms{margin-top:7px}
+}
+@media(min-width:375px) and (max-width:410px) and (max-height:859px){
+ .item{padding-bottom:9px}
+ .label{margin-bottom:8px}
+ .item .choose{margin-top:5px}
+ .lead{margin-bottom:10px}
+ .expand{padding-block:10px}
+ .hero{padding-block:14px 11px}
+}
+@media(max-width:374px){
+ :root{--edge:12px}
+ .hero p{font-size:15px}
+ .all-action{font-size:clamp(14.5px,4.65vw,16px);gap:3px}
+ .all-action svg{width:16px;height:16px}
+ .bundle-info{font-size:14px}
+ .item{padding:0 9px 9px;column-gap:8px;grid-template-columns:28% minmax(0,1fr)}
+ .item h4{font-size:16px}
+ .label{margin-inline:-9px;font-size:23px}
+ .works{font-size:15px}
+ .value{font-size:14.5px}
+ .after-first{font-size:14px}
+ .item .choose{gap:3px;font-size:15px}
+ .details{font-size:13px;gap:0}
+ #basket-text{font-size:15px}
+ #checkout{font-size:17px}
+}
+@media(max-width:735px) and (max-height:710px){
+ .window{height:100dvh;max-height:100dvh}
+ #modal{border-radius:0}
+ .hero{padding-block:11px}
+ .expand{padding-top:11px}
+ footer{padding-block:8px 12px;gap:5px}
+ #checkout{min-height:44px}
+}
+@media(min-width:1000px){
+ #modal:has(.size-5){width:min(1280px,96vw)}
+ .size-5 .art{min-width:0}
+ .size-5 .item h4{font-size:clamp(15.7px,8.52cqi,21px);margin-inline:clamp(8px,4.7cqi,12px)}
+ .size-5 .meta{margin-inline:clamp(8px,4.7cqi,12px)}
+ .size-5 .details{font-size:clamp(14.5px,7cqi,16px);gap:1px}
+ .size-5 .works{font-size:clamp(15px,7.7cqi,18px)}
+ .size-5 .value{padding-inline:clamp(8px,4.7cqi,12px);font-size:clamp(15px,7.3cqi,17.5px)}
+ .size-5 .choose{font-size:clamp(14.5px,7.5cqi,17.5px);margin-inline:clamp(8px,4.5cqi,12px);padding-inline:3px;gap:4px}
+ .size-5 .choose svg{width:1.04em;height:1.04em}
+ .size-5 .stage{font-size:clamp(24px,12.85cqi,31px)}
+ .size-5 .after-first{font-size:clamp(12.8px,6.6cqi,15px);white-space:nowrap;letter-spacing:-.1px}
+}
+@media(min-width:1000px) and (max-height:839px){
+ #modal:has(.size-5){width:min(1214px,96vw)}
+ .size-5 .value{font-size:clamp(15px,7.35cqi,16px);letter-spacing:-.12px}
+ .size-5 .stage{font-size:clamp(23px,12.5cqi,27px)}
+ .size-5 .after-first{font-size:clamp(12.5px,6.5cqi,14px)}
+}
+@media(min-width:736px) and (max-width:999px){
+ #courses.size-5{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ #courses.size-5 .item{grid-column:span 2}
+ #courses.size-5 .item:nth-child(4){grid-column:2/span 2}
+ .size-5 .label{font-size:26px;height:56px}
+ .size-5 .after-first{font-size:14px}
+ .size-5 .item h4{font-size:8.5cqi;margin-inline:10px}
+ .size-5 .meta{margin-inline:10px}
+ .size-5 .composition{margin-inline:10px}
+ .size-5 .value{font-size:16px;padding-inline:10px}
+ .size-5 .choose{font-size:16px;margin-inline:10px}
+}
+@media(min-width:1000px) and (max-height:839px){
+ .size-5 .art{max-width:max(142px,calc(100dvh - 599px))}
+}
+@media(min-width:1000px) and (min-height:840px) and (max-height:929px){
+ .size-5 .art{width:min(100% - 8px,max(164px,calc(100dvh - 675px)));margin-inline:auto}
+}
+@media(min-width:1000px) and (min-height:930px) and (max-height:1008px){
+ .size-5 .art{width:min(100% - 8px,max(166px,calc(100dvh - 775px)));margin-inline:auto}
+ .hero h2 em{margin-bottom:7px}
+ footer{padding-block:14px 17px}
+}
+@media(min-width:1000px) and (max-width:1080px){
+ .size-5 .after-first{letter-spacing:-.25px;font-size:12.3px}
+}
+@media(min-width:411px) and (max-width:735px) and (min-height:902px){
+ .hero{padding-block:17px}
+ .expand{padding-top:14px}
+ .lead{margin-bottom:15px}
+}
+@media(min-width:375px) and (max-width:735px){
+ #courses.size-5{gap:10px}
+ .size-5 .item{padding-bottom:9px;grid-template-columns:clamp(86px,21vw,108px) minmax(0,1fr)}
+ .size-5 .label{height:40px;margin-bottom:8px}
+ .size-5 .special .label{height:54px}
+ .size-5 .item .choose{margin-top:5px}
+ .size-5 .details{margin-top:5px;gap:0}
+ .size-5 .value{font-size:clamp(15px,3.8vw,16px);text-wrap:pretty}
+}
+@media(min-width:1000px) and (max-height:929px){
+ .price-line{margin-top:5px;font-size:17.5px}
+ .item .price-line+.choose{margin-top:4px}
+}
+@media(max-width:735px){
+ .item:not(.fixed){grid-template-areas:'label label' 'art name' 'art meta' 'art text' 'art price' 'more add';grid-template-rows:auto auto auto 1fr auto auto}
+ .item .price-line{grid-area:price;font-size:17px;margin-top:4px}
+ .detail-offer{display:flex}
+}
+@media(max-width:374px){
+ .item .choose .deal{margin-inline:0;padding-inline:.12em}
+ #all-text .deal{font-size:1.04em}
+}
+@media(min-width:375px) and (max-width:735px){
+ .item:not(.fixed){grid-template-columns:clamp(86px,21vw,108px) max-content minmax(0,1fr);grid-template-areas:'label label label' 'art name name' 'art meta meta' 'art text text' 'more price add';grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(8px,2.4vw,12px)}
+ .item .price-line{margin:5px 0 0 2px;font-size:clamp(16px,4.1vw,17px)}
+ .item .price-line:has(+.choose[aria-pressed=true]){flex-direction:column;gap:0;line-height:1.04}
+ .item .price-line+.choose{margin-top:5px;gap:3px;padding-inline:2px;font-size:clamp(15px,3.8vw,16px)}
+}
+@media(max-width:389px){
+ .hero:after{height:118px}
+}
+@media(min-width:375px) and (max-width:389px){
+ .item:not(.fixed){grid-template-columns:82px max-content minmax(0,1fr);column-gap:8px}
+ .hero p{font-size:15px}
+ .hero h2 em{margin-bottom:6px}
+ .hero{padding-top:11px}
+ .lead h3{line-height:1.31}
+ .terms{font-size:14px}
+ .size-5 .item:not(.special) .label{height:38px}
+}
+@media(min-width:1000px) and (min-height:930px) and (max-height:1008px){
+ .hero{padding-block:15px}
+ .expand{padding-block:13px}
+ .lead{margin-bottom:13px}
+ #whole{margin-top:12px}
+ .terms{margin-top:5px}
+}
+@media(min-width:1000px) and (min-height:840px) and (max-height:929px){
+ .hero{padding-block:12px}
+ .expand{padding-block:11px}
+ .lead{margin-bottom:10px}
+ #whole{margin-top:10px}
+ .terms{margin-top:4px}
+ footer{padding-block:12px 14px}
+}
+@media(min-width:1000px) and (max-height:839px){
+ .hero{padding-block:9px}
+ .expand{padding-block:9px}
+ .lead{margin-bottom:8px}
+ .terms{margin-top:4px;line-height:1.13}
+ footer{padding-block:9px 11px}
+ #whole{margin-top:8px}
+}
+@media(min-width:1000px) and (max-height:757px){
+ .hero{padding-block:6px}
+ .hero h2{font-size:30px}
+ .hero h2 em{font-size:27px;margin-bottom:3px}
+ .expand{padding-block:7px}
+ .lead h3{line-height:1.28}
+ .label{height:48px}
+}
+@media(min-width:390px) and (max-width:735px) and (min-height:868px){
+ #catalog{--room:clamp(0px,calc((100dvh - 868px) / 16),5px)}
+ .lead{margin-bottom:calc(15px + 2 * var(--room))}
+ #courses.size-5{gap:calc(10px + 1.25 * var(--room))}
+ .size-5 .item{padding-bottom:calc(9px + var(--room))}
+ .size-5 .label{margin-bottom:calc(8px + var(--room))}
+ .size-5 .item .choose{margin-top:calc(5px + var(--room))}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5 9.5-10"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.7 7.8h14.6l1.2 12.1a1.2 1.2 0 0 1-1.2 1.3H4.7a1.2 1.2 0 0 1-1.2-1.3zM8 9.5V6a4 4 0 0 1 8 0v3.5"/><path d="m9 14.5 2.2 2.1 3.9-4.1"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1C13.4 8.8 15.1 10.6 23 12 15.1 13.4 13.4 15.1 12 23 10.6 15.1 8.9 13.4 1 12 8.9 10.6 10.6 8.8 12 1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 16v-4.7M12 7.7v.25" stroke-width="2.4"/></symbol>
+</defs>
+</svg>
+<main id="store">
+ <div class="topnav"><span>О чем курс</span><span>Программа курса</span><span>Эксперт</span><span>Отзывы</span><span>Тарифы</span><span>Контакты</span><strong>Записаться</strong></div>
+ <div class="demo">Демонстрационный макет · Заказы и оплата отключены</div>
+ <h1>Тарифы</h1>
+ <div id="tariffs"></div>
+</main>
+<dialog id="modal" aria-labelledby="modal-heading">
+ <div class="window">
+  <button class="close" type="button" aria-label="Закрыть и вернуться к тарифам" title="Вернуться к тарифам"><svg><use href="#i-close"/></svg></button>
+  <button type="button" class="mini-head" hidden><span id="current">Ступени программы</span><svg class="up"><use href="#i-arrow"/></svg></button>
+  <div class="scroll" id="panels" tabindex="-1">
+   <div id="catalog">
+    <header class="hero">
+     <h2 id="modal-heading">От первых этюдов <em>до авторских морских пейзажей</em></h2>
+     <p>Начните с простых этюдов вместе с Натальей и научитесь создавать морские пейзажи по собственному замыслу.</p>
+     <a id="program-link" href="#whole"><span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="expand">
+     <div class="lead">
+      <h3 id="choice-note"><button type="button" class="includes" title="О курсе «Хочу на море»">«Хочу на море»</button> — 1-я ступень программы. <span>Добавьте другие ступени <mark>по спеццене!</mark></span></h3>
+      <p class="terms"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Дополнительные курсы доступны бессрочно, <strong>без проверки работ.</strong></span></p>
+     </div>
+     <div id="courses"></div>
+     <div id="whole" tabindex="-1" role="group" aria-label="Выбор всей программы">
+      <button type="button" id="add-all" aria-controls="courses basket-text due">
+       <span class="all-action"><svg aria-hidden="true"><use href="#i-plus"/></svg><span id="all-text"></span></span>
+       <span class="bundle-info" id="whole-info"></span>
+      </button>
+     </div>
+    </div>
+   </div>
+   <div id="inside" hidden></div>
+  </div>
+  <footer>
+    <button id="review" type="button" aria-label="Посмотреть состав заказа">
+     <svg class="bag"><use href="#i-bag"/></svg>
+     <span id="basket-text"></span>
+     <svg class="tiny"><use href="#i-chevron"/></svg>
+    </button>
+    <button id="checkout" type="button"><span id="pay-text">Перейти к оплате</span><span class="sep">·</span><span id="due"></span><svg><use href="#i-arrow"/></svg></button>
+    <span role="status" class="sr" id="announce"></span>
+  </footer>
+ </div>
+</dialog>
+<script>const plans=[{"title":"Рисую сам","cost":4990,"old":7990,"features":[["10 морских пейзажей + 1 самостоятельная работа",true],["19 уроков рисования + авторские техники Натальи",true],["«Разморозка курса»",true],["Возможность смотреть комментарии к рисункам учеников",true],["Доступ к курсу бессрочно",true],["Разбор ваших рисунков куратором 60 дней",false],["Возможность сделать 3 самостоятельных работы в конце курса под руководством Натальи",false],["Личная часовая онлайн-консультация с экспертом курса",false],["Бонус: «Записи Морского марафона»",true],["Бонус: Видео-урок «Оттенки глубины»",true],["Бонус: Видео-урок «Пенные волны»",true],["Бонус: «5 приемов для реалистичных морских пейзажей»",true],["Бонус: Видео-урок  «Парусник»",true],["Бонус: Мини-курс на выбор от известного художника и искусствоведа Дмитрия Гутова",true],["> +1000 бонусных рублей! Можно потратить при покупке курса на следующем марафоне. Сгорают через 3 месяца",true]]},{"title":"С поддержкой","cost":5990,"old":9990,"features":[["10 морских пейзажей + 1 самостоятельная работа",true],["19 уроков рисования + авторские техники Натальи",true],["«Разморозка курса»",true],["Возможность смотреть комментарии к рисункам учеников",true],["Доступ к курсу бессрочно",true],["Разбор ваших рисунков куратором 60 дней",true],["Возможность сделать 3 самостоятельных работы в конце курса под руководством Натальи",false],["Личная часовая онлайн-консультация с экспертом курса",false],["Бонус: «Записи Морского марафона»",true],["Бонус: Видео-урок «Оттенки глубины»",true],["Бонус: Видео-урок «Пенные волны»",true],["Бонус: «5 приемов для реалистичных морских пейзажей»",true],["Бонус: Видео-урок  «Парусник»",true],["Бонус: Мини-курс на выбор от известного художника и искусствоведа Дмитрия Гутова",true],["> +1000 бонусных рублей! Можно потратить при покупке курса на следующем марафоне. Сгорают через 3 месяца",true]]},{"title":"VIP","cost":15990,"old":19990,"features":[["10 морских пейзажей + 1 самостоятельная работа",true],["19 уроков рисования + авторские техники Натальи",true],["«Разморозка курса»",true],["Закрытый чат в телеграмме с Натальей",true],["Возможность смотреть комментарии к рисункам учеников",true],["Доступ к курсу бессрочно",true],["Разбор ваших рисунков экспертом курса 90 дней",true],["Возможность сделать 3 самостоятельных работы в конце курса под руководством Натальи",true],["Личная часовая онлайн-консультация с экспертом курса",true],["Бонус: «Записи Морского марафона»",true],["Бонус: Видео-урок «Оттенки глубины»",true],["Бонус: Видео-урок «Пенные волны»",true],["Бонус: «5 приемов для реалистичных морских пейзажей»",true],["Бонус: Видео-урок  «Парусник»",true],["Бонус: Мини-курс на выбор от известного художника и искусствоведа Дмитрия Гутова",true],["> +1000 бонусных рублей! Можно потратить при покупке курса на следующем марафоне. Сгорают через 3 месяца",true]]}],pictures={"more":"../assets/more-800.webp","bigmore":"../assets/bigmore-800.webp","summersea":"../assets/summersea-800.webp","winter-sea":"../assets/winter-sea-800.webp","sea-monochrome-v2":"../assets/sea-monochrome-v2-800.webp"};</script>
+<script>'use strict';
+const courses=[
+ {key:'more',title:'Хочу на море',stage:'1-я ступень',works:19,
+  skill:'Научитесь писать волны, пену и отражения.',
+  intro:'Начнёте с простых заливок, научитесь писать волны и отражения. Десять пейзажей напишете вместе с Натальей, одиннадцатый — самостоятельно.',
+  extra:'11 картин курса, 5 работ морского марафона и 3 картины из бонусных уроков «Оттенки глубины», «Пенные волны» и «Парусник».'},
+ {key:'bigmore',title:'Море в акварели',stage:'2-я ступень',works:8,old:7990,
+  skill:'Превратите пасмурный снимок в солнечный пейзаж.',
+  intro:'На шести листах формата А3 исследуете, как погода и освещение меняют цвет воды. Напишете лодку на рассвете, парусник против света и солнечный берег по фотографии, сделанной в пасмурный день.',
+  extra:'6 больших картин, 1 работа с марафона «Лунная дорожка» и 1 картина в четырёх бонусных уроках.'},
+ {key:'summersea',title:'4 сюжета летнего моря',stage:'3-я ступень',works:4,old:7990,
+  skill:'Напишете воду так, что сквозь неё будет видно дно.',
+  intro:'Напишете четыре летних пейзажа в технике многослойной акварели. Поработаете с бликами, фактурой скал и отражениями. На примере бухты в Севастополе научитесь разделять планы зелени и воды.',
+  extra:'4 большие работы — «Яхта», «Солнечный шторм», «Бухта Баунти» и «Лето на Азове».'},
+ {key:'winter-sea',title:'Зимнее море',stage:'4-я ступень',works:14,old:9990,
+  skill:'С фото возьмёте только волну, а пейзаж придумаете сами.',
+  intro:'Начнёте с коротких тональных этюдов и научитесь менять композицию. В одном из сюжетов оставите с фотографии только волну, а небо и передний план придумаете сами.',
+  extra:'6 больших картин, 4 работы марафона «Новый уровень морского пейзажа» и 4 бонусные работы.'},
+ {key:'sea-monochrome-v2',title:'Море в монохроме',stage:'Спецкурс',works:13,old:7990,
+  skill:'Одной краской передадите свет, объём и глубину.',
+  intro:'Научитесь различать свет, полутон и тень. Напишете восемь морских сюжетов от тихой воды до шторма. Этот навык поможет увереннее работать и в цвете. Спецкурс можно пройти после любой ступени.',
+  extra:'8 картин курса, 4 работы марафона «Чёрно-белое море» и 1 работа в трёх бонусных уроках.'}
+];
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const rub=n=>String(n).replace(/(\d)(?=(\d{3})+$)/g,'$1\u00a0')+'\u00a0₽';
+const forms=(v,forms)=>v+'\u00a0'+forms[({one:0,few:1,many:2})[new Intl.PluralRules('ru').select(v)]];
+const works=n=>forms(n,['работа','работы','работ']);
+const count=n=>forms(n,['курс','курса','курсов']);
+const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const modal=q('#modal'), panels=q('#panels');
+// A single draft lasts for the life of this page, including every reopening of the dialog.
+const order={plan:plans[0],chosen:new Set()};
+const {chosen}=order;
+const own=new Set((new URLSearchParams(location.search).get('owned')||'').split(','));
+const extra=courses.slice(1).filter(c=>!own.has(c.key.replace('-v2','')));
+const visible=[courses[0],...extra];
+const index=c=>courses.indexOf(c);
+const unit=2000;
+const discount=price=>'<mark class="deal">'+rub(price)+'</mark>';
+const priceLine=c=>'<div class="price-line"><span class="sr">Цена без скидки </span><s>'+rub(c.old)+'</s><b>'+rub(unit)+'</b></div>';
+const cart=()=>[courses[0],...extra.filter(c=>chosen.has(c))];
+const sum=()=>order.plan.cost+unit*chosen.size;
+const totalWorks=items=>items.reduce((a,c)=>a+c.works,0);
+const amount=items=>items.length===5?'все 5 курсов':count(items.length);
+let prevPos=0;
+q('#tariffs').innerHTML=plans.map((p,i)=>'<div class="tier"><div><h2>'+p.title+'</h2><ul>'+p.features.map(([label,enabled])=>'<li class="'+(enabled?'':'off')+'">'+label+'</li>').join('')+'</ul></div><div><s>'+rub(p.old)+'</s><b>'+rub(p.cost)+'</b><button type="button" data-plan="'+i+'">Принять участие</button></div></div>').join('');
+const choose=(c,el)=>{
+ const selected=chosen.has(c);
+ el.setAttribute('aria-pressed',String(selected));
+ el.innerHTML=selected?icon('close')+'Убрать из заказа':icon('plus')+'<span>Добавить за '+discount(unit)+'</span>';
+ el.setAttribute('aria-label',(selected?'Убрать из заказа «':'Добавить за '+rub(unit)+' «')+c.title+'»');
+};
+function card(c){
+ const i=index(c);
+ const action=i===0?'<span class="choose included">'+icon('check')+'<span>В заказе · <b id="current-plan"></b></span></span>':priceLine(c)+'<button type="button" class="choose"></button>';
+ const composition=i===0?'<p class="composition">11 картин курса <span>+ 8 дополнительных</span></p>':'';
+ return '<article class="item'+(i===0?' fixed':i===4?' special':'')+'" data-index="'+i+'">'+
+ '<div class="label"><span class="stage">'+(i===4?icon('star'):'')+c.stage+'</span>'+(i===4?'<span class="after-first" title="Спецкурс можно пройти сразу после первой ступени">Можно <span>пройти </span>сразу после 1-й ступени</span>':'')+'</div>'+
+ '<button class="art" type="button" aria-label="Посмотреть работы курса «'+c.title+'»"><img alt="Коллаж работ курса «'+c.title+'»" src="'+pictures[c.key]+'" width="800" height="800" style="height:auto"><span class="ok">'+icon('check')+'</span></button>'+
+ '<h4>'+c.title+'</h4><div class="meta"><span class="works">'+works(c.works)+'</span>'+
+ '<button type="button" class="details" aria-label="Подробнее о курсе «'+c.title+'»">Подробнее'+icon('chevron')+'</button></div>'+composition+'<p class="value">'+c.skill+'</p>'+
+ action+'</article>'
+}
+q('#courses').innerHTML=visible.map(card).join('');
+q('#courses').className='size-'+visible.length;
+q('#program-link').hidden=extra.length<=1;
+q('#program-link span').textContent=(visible.length===courses.length?'Вся программа':'Все доступные')+' · '+count(visible.length)+' · '+works(totalWorks(visible));
+function draw(){
+ const {plan}=order;
+ q('#current-plan').textContent=plan.title;
+ const selected=cart(), completed=chosen.size===extra.length;
+ const remaining=extra.length===1?(extra[0]===courses[4]?'спецкурс':'ещё одну ступень'):'другие ступени';
+ q('#choice-note span').firstChild.textContent='Добавьте '+remaining+' ';
+ q('#add-all').hidden=extra.length<=1;
+ q('#whole').hidden=extra.length<=1;
+ q('#add-all').setAttribute('aria-pressed',String(completed));
+ q('#add-all use').setAttribute('href',completed?'#i-close':'#i-plus');
+ q('#all-text').innerHTML=completed?'Оставить только первую ступень':('Выбрать '+amount(visible)+' за '+discount(plan.cost+extra.length*unit));
+ q('#whole-info').textContent=completed?'В заказе '+count(selected.length)+' · '+works(totalWorks(selected)):works(totalWorks(visible))+' с марафонами и бонусами';
+ q('#due').textContent=rub(sum());
+ q('#basket-text').textContent='В заказе '+count(selected.length)+' · '+works(totalWorks(selected));
+ q('#announce').textContent=count(selected.length)+'. К оплате '+rub(sum());
+ for(const e of qa('.item:not(.fixed)')){
+  const c=courses[e.dataset.index];
+  e.classList.toggle('chosen',chosen.has(c));
+  choose(c,e.querySelector('.choose'));
+ }
+}
+function toggle(c){
+ if(!extra.includes(c))return;
+ if(chosen.has(c))chosen.delete(c);else chosen.add(c);
+ draw();
+}
+function catalog(){
+ q('#inside').hidden=true;
+ q('.mini-head').hidden=prevPos<144;
+ q('#inside').innerHTML='';
+ q('#catalog').hidden=false;
+ q('#review').disabled=false;
+ q('#checkout').hidden=false;
+ q('footer').hidden=false;
+ panels.scrollTop=prevPos;
+ requestAnimationFrame(mobileSummary);
+}
+function inside(html){
+ if(!q('#catalog').hidden)prevPos=panels.scrollTop;
+ q('#catalog').hidden=true;
+ q('.mini-head').hidden=true;
+ q('#inside').innerHTML='<button type="button" class="back-link">'+icon('arrow')+'К выбору курсов</button>'+html;
+ q('#inside').hidden=false;
+ q('.back-link').onclick=catalog;
+ panels.scrollTop=0;
+}
+function details(c){
+ const {plan}=order;
+ const selected=c===courses[0];
+ const detailAction=selected?'':'<div class="detail-offer">'+priceLine(c)+'<button type="button" class="choose" id="detail-action"></button></div>';
+ inside('<div class="big-detail"><img src="'+pictures[c.key]+'" alt="Коллаж работ курса «'+c.title+'»"><div><p><strong>'+c.stage+' · '+works(c.works)+'</strong></p><h3>'+c.title+'</h3><p>'+c.intro+'</p><p><strong>Что входит</strong></p><p>'+c.extra+'</p><p>'+(selected?'В вашем заказе · '+('Тариф «'+plan.title+'»')+' · '+rub(plan.cost):'Самостоятельное обучение без проверки работ. Доступ бессрочный.')+'</p>'+detailAction+'</div></div>');
+ if(!selected){
+  choose(c,q('#detail-action'));
+  q('#detail-action').onclick=()=>{toggle(c);catalog()};
+ }
+}
+function review(pay){
+ const {plan}=order;
+ const list=cart();
+ inside('<div class="invoice"><h3>'+(pay?'Предпросмотр оплаты':'Ваш заказ')+'</h3><p>'+count(list.length)+' · '+works(totalWorks(list))+'</p>'+list.map((c,i)=>'<div class="line"><span>«'+c.title+'»<br><small>'+(i?'Без проверки работ':('Тариф «'+plan.title+'» · 11 картин курса + 8 дополнительных работ'))+'</small></span><b>'+rub(i?unit:plan.cost)+'</b></div>').join('')+'<div class="line last"><span>Итого</span><b>'+rub(sum())+'</b></div>'+(pay?'<p>Это демонстрационный макет. Заказ не создаётся, деньги не списываются.</p>':'')+'</div>');
+ q('#review').disabled=true;
+ q('footer').hidden=pay;
+}
+function openTier(i){
+ order.plan=plans[i]||plans[0];
+ prevPos=0;catalog();draw();
+ if(!modal.open)modal.showModal();
+ panels.focus({preventScroll:true});panels.scrollTop=0;
+ if(!extra.length)review(true);
+}
+for (const el of qa('[data-plan]'))el.onclick=()=>openTier(Number(el.dataset.plan));
+q('.close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ const btn=q('[data-plan="'+plans.indexOf(order.plan)+'"]');
+ btn.focus({preventScroll:true});
+ btn.scrollIntoView({block:'center',behavior:'instant'});
+});
+function mobileSummary(){
+ q('.mini-head').hidden=panels.scrollTop<144||q('#catalog').hidden;
+}
+panels.addEventListener('scroll',mobileSummary,{passive:true});
+window.addEventListener('resize',mobileSummary);
+const scrollPanels=top=>panels.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+q('.mini-head').onclick=()=>{panels.focus({preventScroll:true});scrollPanels(0)};
+q('#program-link').onclick=e=>{
+ e.preventDefault();
+ if(q('#whole').hidden)return;
+ q('#whole').focus({preventScroll:true});
+ scrollPanels(panels.scrollHeight);
+};
+q('.includes').onclick=()=>details(courses[0]);
+qa('.item').forEach(el=>{
+ const c=courses[el.dataset.index];
+ if(c!==courses[0])el.querySelector('button.choose').onclick=()=>toggle(c);
+ el.querySelector('.art').onclick=el.querySelector('.details').onclick=()=>details(c);
+});
+q('#add-all').onclick=()=>{
+ if(chosen.size===extra.length)chosen.clear();
+ else extra.forEach(c=>chosen.add(c));
+ draw();
+};
+q('#review').onclick=()=>review(false);
+q('#checkout').onclick=()=>review(true);
+modal.addEventListener('cancel',e=>{if(!q('#inside').hidden){e.preventDefault();catalog()}});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+openTier(Number(new URLSearchParams(location.search).get('plan'))||0);
+</script>
+</body></html>
