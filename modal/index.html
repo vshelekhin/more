@@ -37,6 +37,22 @@ h1{text-align:center;font:54px/1.2 Otrada,serif;color:#0793ad;margin:14px auto 2
 .tier b,.tier s{display:block}
 .tier b{font-size:38px;margin-block:3px 14px}
 .tier button{font-size:21px;font-weight:bold}
+.start-tariffs .topnav{display:none}
+.start-tariffs h1{font-size:clamp(29px,4vw,47px);max-width:95%;margin:12px auto 26px;text-wrap:balance}
+.start-tariffs .tier{overflow:clip;padding-bottom:0}
+.start-tariffs .tier>div:last-child{position:sticky;bottom:0;padding:12px 8px calc(17px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 17px #10374812;border-top:1px solid #d5e5e9}
+.start-tariffs .tier s,.start-tariffs .tier b{display:inline-block;vertical-align:baseline}
+.start-tariffs .tier s{color:#60727c;font-size:19px;margin-right:12px}
+.start-tariffs .tier b{font-size:31px;margin:0 0 8px}
+.start-tariffs .tier button{display:block;margin:auto;min-width:72%;cursor:pointer}
+.start-tariffs .tier button:hover{background:#ffdb58}
+.start-tariffs #tariffs{margin-bottom:36px}
+@media(max-width:735px){
+ .start-tariffs .demo{font-size:14px;padding-block:12px 4px}
+ .start-tariffs h1{margin:8px auto 16px}
+ .start-tariffs .tier h2{padding-block:14px}
+ .start-tariffs .tier ul{margin-block:16px}
+}
 #modal{padding:0;border:0;border-radius:25px;margin:auto;width:min(1220px,96vw);max-width:100vw;max-height:none;overflow:hidden;color:inherit;background:white;box-shadow:0 28px 75px #02161c40,0 6px 20px #02161c20}
 #modal::backdrop{background:rgb(8 34 44 / 59%);backdrop-filter:blur(4px)}
 .window{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 34px);max-width:100%;isolation:isolate}
@@ -736,6 +752,16 @@ q('#review').onclick=()=>review(false);
 q('#checkout').onclick=()=>review(true);
 modal.addEventListener('cancel',e=>{if(!q('#inside').hidden){e.preventDefault();catalog()}});
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-openTier(Number(new URLSearchParams(location.search).get('plan'))||0);
+const params=new URLSearchParams(location.search);
+if(params.get('start')==='tariffs'){
+ q('#store').classList.add('start-tariffs');
+ q('#store h1').textContent='Тарифы курса «Хочу на море»';
+ for(const button of qa('[data-plan]')){
+  button.textContent='Выбрать тариф';
+  button.setAttribute('aria-label','Выбрать тариф «'+plans[button.dataset.plan].title+'»');
+ }
+}else{
+ openTier(Number(params.get('plan'))||0);
+}
 </script>
 </body></html>
